@@ -4,6 +4,7 @@
 ![Platform](https://img.shields.io/badge/Platform-RP2040-C51A4A)
 ![Hardware](https://img.shields.io/badge/Hardware-Raspberry%20Pi%20Pico-green)
 ![Assembly](https://img.shields.io/badge/Assembly-PIO-orange)
+[![Firmware Build](https://github.com/Nila84/rp2040-pio-handshake/actions/workflows/build.yml/badge.svg)](https://github.com/Nila84/rp2040-pio-handshake/actions/workflows/build.yml)
 
 A custom synchronous serial communication protocol for the
 Raspberry Pi Pico (RP2040), implemented using C and Programmable
@@ -319,14 +320,16 @@ This is illustrative output, not a recorded hardware test result.
 
 ## Current Status
 
-The implementation includes frame validation, FIFO-based flow
-control, and timeout-based verification routines.
-
-Build verification and hardware validation of the revised
-implementation are pending.
-
-Measured timing, throughput, and hardware test results will be
-documented after validation.
+- [x] PIO transmitter and receiver implementation
+- [x] START and STOP bit validation
+- [x] FIFO-based flow control
+- [x] Protocol documentation and timing diagram
+- [x] Automated firmware build using GitHub Actions
+- [x] Successful compilation with Pico SDK 2.2.0
+- [x] ELF and UF2 firmware generation
+- [ ] Hardware validation of the revised implementation
+- [ ] Logic analyzer measurements
+- [ ] Throughput and latency benchmarking
 
 ## Limitations
 
