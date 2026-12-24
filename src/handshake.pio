@@ -1,70 +1,121 @@
-.program hs_tx
-.side_set 1              ; 1 side-set bit => CLK
+; RP2040 PIO Handshake Protocol
+;
+; Frame format:
+; START (1) | DATA (8 bits, MSB-first) | STOP (1)
+;
+; Signals:
+; DATA  - Serial data
+; CLK   - Transmitter-generated clock
+; READY - Receiver-controlled flow control
 
-; C config will map:
-;   OUT pins base  -> TX_DATA (1 pin)
-;   SIDESET pins   -> TX_CLK  (1 pin)
-;   IN pins base   -> TX_READY_IN (1 pin) so: wait 1 pin 0 = READY==1
+
+; ==================================================
+; TRANSMITTER
+; ==================================================
+
+.program hs_tx
+.side_set 1
+
+; OUT pins     -> TX_DATA
+; Side-set pin -> TX_CLK
+; IN pin 0     -> TX_READY
 
 .wrap_target
-pull_frame:
-    pull block         side 0    ; CLK low, stall-safe
-    set  x, 9          side 0    ; 10 bits total: x=9..0
+
+    ; Load a new 10-bit frame from the TX FIFO.
+    ; Keep CLK low while waiting for data.
+    pull block          side 0
+
+    ; Prepare the 10-bit frame counter.
+    set x, 9            side 0
+
+    ; Wait until the receiver can accept a frame.
+    wait 1 pin 0        side 0
 
 bitloop:
-    wait 1 pin 0       side 0    ; must have READY=1 (CLK frozen low while waiting)
-    out  pins, 1       side 0    ; put next bit on DATA while CLK=0
-    wait 1 pin 0       side 0    ; re-check READY before generating clock edge
 
-    nop                side 1 [1] ; CLK high (rising edge) + hold
-    nop                side 0 [1] ; CLK low  (falling edge) + hold
+    ; Place the next bit on DATA.
+    ; Allow time for data setup before the rising edge.
+    out pins, 1         side 0 [1]
 
-    jmp  x-- bitloop   side 0
-    jmp  pull_frame    side 0
+    ; Rising edge and high clock period.
+    nop                 side 1 [3]
+
+    ; Falling edge and low clock period.
+    nop                 side 0 [3]
+
+    ; Continue until all 10 bits are transmitted.
+    jmp x-- bitloop     side 0
+
+    ; Inter-frame gap:
+    ; allow the receiver to update READY.
+    nop                 side 0 [7]
+
 .wrap
 
+
+; ==================================================
+; RECEIVER
+; ==================================================
 
 .program hs_rx
-; RX uses wait pin 1 as clock (pin mapping: in_base=RX_DATA => pin0=DATA, pin1=CLK)
-; SET pins base -> RX_READY_OUT (1 pin)
-; MOV STATUS configured in C to reflect RX FIFO level threshold
+
+; IN pin 0 -> RX_DATA
+; IN pin 1 -> RX_CLK
+; SET pin  -> RX_READY
+;
+; MOV STATUS reflects the configured RX FIFO threshold.
 
 .wrap_target
-main:
-    ; Update READY based on FIFO level
-    mov x, status
-    jmp !x ready_low
-ready_high:
-    set pins, 1
-    jmp sync_low
+
+frame_start:
+
+    ; Clear the input shift register.
+    mov isr, null
+
+    ; Prepare to receive all 10 frame bits.
+    set x, 9
+
+    ; Synchronize with the idle-low clock.
+    wait 0 pin 1
+
+    ; Check available RX FIFO capacity.
+    mov y, status
+    jmp !y ready_low
+    jmp ready_high
+
 ready_low:
+
+    ; Apply backpressure.
     set pins, 0
+
 wait_room:
-    mov x, status
-    jmp !x wait_room
+
+    ; Wait until RX FIFO capacity becomes available.
+    mov y, status
+    jmp !y wait_room
+
+ready_high:
+
+    ; Allow the transmitter to start a new frame.
     set pins, 1
 
-sync_low:
-    wait 0 pin 1          ; ensure we start from CLK=0
-
-    ; Consume START (1 clock)
-    wait 1 pin 1
-    wait 0 pin 1
-
-    ; Receive 8 data bits, MSB-first
-    set x, 7
 bit_rx:
-    wait 1 pin 1          ; rising edge
-    in   pins, 1          ; sample DATA (pin0) into ISR
-    wait 0 pin 1
-    jmp  x-- bit_rx
 
-    push block            ; push 32-bit word; low 8 bits contain the byte
-
-    ; Consume STOP (1 clock)
+    ; Wait for the rising clock edge.
     wait 1 pin 1
+
+    ; Sample DATA into the input shift register.
+    in pins, 1
+
+    ; Wait for the falling clock edge.
     wait 0 pin 1
 
-    jmp main
-.wrap
+    ; Continue until the complete frame is received.
+    jmp x-- bit_rx
 
+    ; Push the complete 10-bit frame into the RX FIFO.
+    ; Framing validation is performed in C.
+    push block
+
+.wrap
