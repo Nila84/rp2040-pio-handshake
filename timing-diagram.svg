@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-labelledby="title desc"><title id="title">RP2040 PIO handshake timing</title><desc id="desc">Illustrative transmitter timing for payload A5, with ten clock pulses, rising-edge data sampling and receiver backpressure after the frame.</desc>
+<rect width="1280" height="500" rx="14" fill="#ffffff"/>
+<rect x="1" y="1" width="1278" height="498" rx="14" fill="none" stroke="#d8e1e9"/>
+<text x="32.00" y="42" fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start">RP2040 PIO handshake | frame timing</text>
+<text x="32.00" y="68" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start">Illustrative example: payload 0xA5 (10100101), MSB first</text>
+<rect x="1104.00" y="88" width="140.00" height="254" rx="4" fill="#fff4e5"/>
+<rect x="158.00" y="88" width="94.60" height="50" fill="#e5eefb"/>
+<text x="205.30" y="108" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">START</text>
+<text x="205.30" y="128" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<line x1="158.00" y1="138" x2="158.00" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="175.20" y1="143" x2="175.20" y2="273" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 171.20 145 L 179.20 145 L 175.20 152 Z" fill="#64748b"/>
+<rect x="252.60" y="88" width="94.60" height="50" fill="#f1f5f9"/>
+<text x="299.90" y="108" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">D7</text>
+<text x="299.90" y="128" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<line x1="252.60" y1="138" x2="252.60" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="269.80" y1="143" x2="269.80" y2="273" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 265.80 145 L 273.80 145 L 269.80 152 Z" fill="#64748b"/>
+<rect x="347.20" y="88" width="94.60" height="50" fill="#f1f5f9"/>
+<text x="394.50" y="108" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">D6</text>
+<text x="394.50" y="128" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<line x1="347.20" y1="138" x2="347.20" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="364.40" y1="143" x2="364.40" y2="273" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 360.40 145 L 368.40 145 L 364.40 152 Z" fill="#64748b"/>
+<rect x="441.80" y="88" width="94.60" height="50" fill="#f1f5f9"/>
+<text x="489.10" y="108" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">D5</text>
+<text x="489.10" y="128" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<line x1="441.80" y1="138" x2="441.80" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="459.00" y1="143" x2="459.00" y2="273" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 455.00 145 L 463.00 145 L 459.00 152 Z" fill="#64748b"/>
+<rect x="536.40" y="88" width="94.60" height="50" fill="#f1f5f9"/>
+<text x="583.70" y="108" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">D4</text>
+<text x="583.70" y="128" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<line x1="536.40" y1="138" x2="536.40" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="553.60" y1="143" x2="553.60" y2="273" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 549.60 145 L 557.60 145 L 553.60 152 Z" fill="#64748b"/>
+<rect x="631.00" y="88" width="94.60" height="50" fill="#f1f5f9"/>
+<text x="678.30" y="108" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">D3</text>
+<text x="678.30" y="128" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<line x1="631.00" y1="138" x2="631.00" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="648.20" y1="143" x2="648.20" y2="273" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 644.20 145 L 652.20 145 L 648.20 152 Z" fill="#64748b"/>
+<rect x="725.60" y="88" width="94.60" height="50" fill="#f1f5f9"/>
+<text x="772.90" y="108" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">D2</text>
+<text x="772.90" y="128" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<line x1="725.60" y1="138" x2="725.60" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="742.80" y1="143" x2="742.80" y2="273" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 738.80 145 L 746.80 145 L 742.80 152 Z" fill="#64748b"/>
+<rect x="820.20" y="88" width="94.60" height="50" fill="#f1f5f9"/>
+<text x="867.50" y="108" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">D1</text>
+<text x="867.50" y="128" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<line x1="820.20" y1="138" x2="820.20" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="837.40" y1="143" x2="837.40" y2="273" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 833.40 145 L 841.40 145 L 837.40 152 Z" fill="#64748b"/>
+<rect x="914.80" y="88" width="94.60" height="50" fill="#f1f5f9"/>
+<text x="962.10" y="108" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">D0</text>
+<text x="962.10" y="128" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<line x1="914.80" y1="138" x2="914.80" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="932.00" y1="143" x2="932.00" y2="273" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 928.00 145 L 936.00 145 L 932.00 152 Z" fill="#64748b"/>
+<rect x="1009.40" y="88" width="94.60" height="50" fill="#e5eefb"/>
+<text x="1056.70" y="108" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">STOP</text>
+<text x="1056.70" y="128" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<line x1="1009.40" y1="138" x2="1009.40" y2="342" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="1026.60" y1="143" x2="1026.60" y2="273" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 1022.60 145 L 1030.60 145 L 1026.60 152 Z" fill="#64748b"/>
+<line x1="1104.00" y1="138" x2="1104.00" y2="342" stroke="#d5b787" stroke-width="1"/>
+<text x="1174.00" y="108" fill="#92400e" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle">NEXT FRAME</text>
+<text x="1174.00" y="128" fill="#92400e" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="middle">blocked</text>
+<text x="32.00" y="189" fill="#2563eb" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">DATA</text>
+<line x1="120.00" y1="166" x2="1244.00" y2="166" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="120.00" y1="202" x2="1244.00" y2="202" stroke="#e2e8f0" stroke-width="1"/>
+<text x="113.00" y="170" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="end">1</text>
+<text x="113.00" y="206" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="end">0</text>
+<text x="32.00" y="255" fill="#0f766e" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">CLK</text>
+<line x1="120.00" y1="232" x2="1244.00" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="120.00" y1="268" x2="1244.00" y2="268" stroke="#e2e8f0" stroke-width="1"/>
+<text x="113.00" y="236" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="end">1</text>
+<text x="113.00" y="272" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="end">0</text>
+<text x="32.00" y="321" fill="#b45309" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">READY</text>
+<line x1="120.00" y1="298" x2="1244.00" y2="298" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="120.00" y1="334" x2="1244.00" y2="334" stroke="#e2e8f0" stroke-width="1"/>
+<text x="113.00" y="302" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="end">1</text>
+<text x="113.00" y="338" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="end">0</text>
+<polyline points="120.00,202 158.00,202 158.00,166 252.60,166 252.60,166 347.20,166 347.20,202 441.80,202 441.80,166 536.40,166 536.40,202 631.00,202 631.00,202 725.60,202 725.60,166 820.20,166 820.20,202 914.80,202 914.80,166 1009.40,166 1009.40,166 1244.00,166" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="120.00,268 175.20,268 175.20,232 209.60,232 209.60,268 269.80,268 269.80,232 304.20,232 304.20,268 364.40,268 364.40,232 398.80,232 398.80,268 459.00,268 459.00,232 493.40,232 493.40,268 553.60,268 553.60,232 588.00,232 588.00,268 648.20,268 648.20,232 682.60,232 682.60,268 742.80,268 742.80,232 777.20,232 777.20,268 837.40,268 837.40,232 871.80,232 871.80,268 932.00,268 932.00,232 966.40,232 966.40,268 1026.60,268 1026.60,232 1061.00,232 1061.00,268 1244.00,268" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="120.00,298 1121.20,298 1121.20,334 1244.00,334" fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+<text x="32.00" y="373" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" text-anchor="start">▲  Rising-edge sample reference</text>
+<text x="390.00" y="373" fill="#0f766e" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" text-anchor="start">CLK: 4 high + 7 low PIO cycles per interior bit period</text>
+<text x="32.00" y="406" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">DATA setup: 2 PIO cycles before the rising edge. The transmitter inserts an additional 8-cycle gap after each frame.</text>
+<text x="32.00" y="431" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">READY example: RX FIFO reaches the threshold (7 words); the next frame waits until the receiver has room.</text>
+<text x="32.00" y="462" fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start">Derived from PIO instructions; not a logic-analyzer capture. READY transition position is schematic.</text>
+</svg>
