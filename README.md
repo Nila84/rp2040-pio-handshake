@@ -117,6 +117,18 @@ The receiver shifts incoming bits into its Input Shift Register
 (ISR), and the CPU extracts the payload after validating the
 framing bits.
 
+## Timing Diagram
+
+![RP2040 PIO Handshake Timing](timing-diagram.svg)
+
+The diagram illustrates the transmission of a 10-bit frame
+with a payload of `0xA5`, including rising-edge sampling,
+MSB-first transmission, and receiver-controlled backpressure.
+
+The waveform is derived from the PIO instruction sequence
+and represents the intended timing behavior rather than
+a measured logic analyzer capture.
+
 ## Hardware Flow Control
 
 Flow control is implemented using the READY signal and the
