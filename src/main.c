@@ -175,13 +175,27 @@ static inline bool hs_try_read_byte(
         return false;
     }
 
-    uint32_t word = pio_sm_get(pio, sm_rx);
+    // Read the complete 10-bit frame.
+    uint32_t frame = pio_sm_get(pio, sm_rx) & 0x3FFu;
 
-    *out = (uint8_t)(word & 0xFFu);
+    bool start_bit = (frame >> 9) & 1u;
+    bool stop_bit = frame & 1u;
+
+    // Validate framing bits.
+    if (!start_bit || !stop_bit) {
+        printf(
+            "[ERROR] Invalid frame: 0x%03lX\n",
+            (unsigned long)frame
+        );
+
+        return false;
+    }
+
+    // Extract the eight payload bits.
+    *out = (uint8_t)((frame >> 1) & 0xFFu);
 
     return true;
 }
-
 // ---------------- Timeout-based communication ----------------
 
 static bool hs_send_byte_timeout(
