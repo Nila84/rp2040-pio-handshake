@@ -1,0 +1,14 @@
+build/
+build-*/
+cmake-build-*/
+pico-sdk/
+.vscode/
+.idea/
+*.o
+*.elf
+*.uf2
+*.bin
+*.hex
+*.map
+__pycache__/
+.env

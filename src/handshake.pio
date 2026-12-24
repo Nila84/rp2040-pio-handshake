@@ -1,0 +1,70 @@
+.program hs_tx
+.side_set 1              ; 1 side-set bit => CLK
+
+; C config will map:
+;   OUT pins base  -> TX_DATA (1 pin)
+;   SIDESET pins   -> TX_CLK  (1 pin)
+;   IN pins base   -> TX_READY_IN (1 pin) so: wait 1 pin 0 = READY==1
+
+.wrap_target
+pull_frame:
+    pull block         side 0    ; CLK low, stall-safe
+    set  x, 9          side 0    ; 10 bits total: x=9..0
+
+bitloop:
+    wait 1 pin 0       side 0    ; must have READY=1 (CLK frozen low while waiting)
+    out  pins, 1       side 0    ; put next bit on DATA while CLK=0
+    wait 1 pin 0       side 0    ; re-check READY before generating clock edge
+
+    nop                side 1 [1] ; CLK high (rising edge) + hold
+    nop                side 0 [1] ; CLK low  (falling edge) + hold
+
+    jmp  x-- bitloop   side 0
+    jmp  pull_frame    side 0
+.wrap
+
+
+.program hs_rx
+; RX uses wait pin 1 as clock (pin mapping: in_base=RX_DATA => pin0=DATA, pin1=CLK)
+; SET pins base -> RX_READY_OUT (1 pin)
+; MOV STATUS configured in C to reflect RX FIFO level threshold
+
+.wrap_target
+main:
+    ; Update READY based on FIFO level
+    mov x, status
+    jmp !x ready_low
+ready_high:
+    set pins, 1
+    jmp sync_low
+ready_low:
+    set pins, 0
+wait_room:
+    mov x, status
+    jmp !x wait_room
+    set pins, 1
+
+sync_low:
+    wait 0 pin 1          ; ensure we start from CLK=0
+
+    ; Consume START (1 clock)
+    wait 1 pin 1
+    wait 0 pin 1
+
+    ; Receive 8 data bits, MSB-first
+    set x, 7
+bit_rx:
+    wait 1 pin 1          ; rising edge
+    in   pins, 1          ; sample DATA (pin0) into ISR
+    wait 0 pin 1
+    jmp  x-- bit_rx
+
+    push block            ; push 32-bit word; low 8 bits contain the byte
+
+    ; Consume STOP (1 clock)
+    wait 1 pin 1
+    wait 0 pin 1
+
+    jmp main
+.wrap
+
