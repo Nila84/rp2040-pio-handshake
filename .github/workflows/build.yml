@@ -1,0 +1,69 @@
+name: Firmware Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build RP2040 Firmware
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    env:
+      PICO_SDK_VERSION: "2.2.0"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake \
+            ninja-build \
+            gcc-arm-none-eabi \
+            libnewlib-arm-none-eabi \
+            libstdc++-arm-none-eabi-newlib \
+            build-essential \
+            python3
+
+      - name: Set up Pico SDK
+        run: |
+          git clone \
+            --branch "$PICO_SDK_VERSION" \
+            --depth 1 \
+            https://github.com/raspberrypi/pico-sdk.git \
+            "$RUNNER_TEMP/pico-sdk"
+
+          git -C "$RUNNER_TEMP/pico-sdk" \
+            submodule update --init --recursive
+
+          echo "PICO_SDK_PATH=$RUNNER_TEMP/pico-sdk" >> "$GITHUB_ENV"
+
+      - name: Configure firmware
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DPICO_BOARD=pico \
+            -DPICO_SDK_PATH="$PICO_SDK_PATH" \
+            -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build firmware
+        run: |
+          cmake --build build --parallel
+
+      - name: Verify firmware output
+        run: |
+          test -s build/src/pio_handshake_test.uf2
+          test -s build/src/pio_handshake_test.elf
+
+          echo "Firmware build completed successfully."
+
+          ls -lh build/src/*.uf2 build/src/*.elf
